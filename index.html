@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOORPO | Financial Information Consulting Service</title>
+    <style>
+        :root {
+            --primary1: #FFDDB8;
+            --primary2: #1A1428;
+            --aux1: #1B2436;
+            --aux2: #EADFEA;
+            --highlight1: #96D8B9;
+            --highlight2: #9CD9BD;
+            --neutral1: #2388CC;
+            --neutral2: #FFC136;
+            --gray-light: #f8f9fa;
+            --gray-mid: #e9ecef;
+            --text-dark: #333;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: var(--primary2);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+        /* Header & Navbar */
+        header {
+            background: var(--primary2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary1);
+            letter-spacing: 1px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 36px;
+        }
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary1);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary1);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .mobile-nav-wrap {
+            position: fixed;
+            top:76px;
+            left:0;
+            width:100%;
+            background: var(--primary2);
+            padding:28px 24px;
+            display:none;
+            flex-direction:column;
+            gap:24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Main Container & Section Base */
+        main {
+            margin-top:76px;
+        }
+        section {
+            padding: 96px 24px;
+            max-width:1440px;
+            margin:0 auto;
+        }
+        .section-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .section-title {
+            font-size:40px;
+            color:var(--primary2);
+            margin-bottom: 12px;
+            position:relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content:"";
+            display:block;
+            width:80px;
+            height:4px;
+            background:var(--highlight1);
+            margin: 12px auto 0;
+            border-radius:2px;
+        }
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.85;
+        }
+        /* Hero Section */
+        #home {
+            padding:0;
+            max-width:unset;
+        }
+        .hero-wrap {
+            background: linear-gradient(135deg, var(--primary2) 60%, var(--primary1) 120%);
+            min-height:90vh;
+            display:flex;
+            align-items:center;
+            padding: 0 24px;
+        }
+        .hero-row {
+            max-width:1440px;
+            width:100%;
+            margin: 0 auto;
+            display:grid;
+            grid-template-columns:55% 45%;
+            gap:60px;
+            align-items:center;
+        }
+        .hero-text h1 {
+            font-size:58px;
+            color:#fff;
+            margin-bottom:24px;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            color:#f1f1f1;
+            font-size:18px;
+            line-height:1.8;
+            margin-bottom:36px;
+            max-width: 600px;
+        }
+        .hero-btn {
+            padding:16px 36px;
+            background:var(--highlight1);
+            border:none;
+            border-radius:8px;
+            color:var(--primary2);
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            text-decoration:none;
+            display:inline-block;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(150, 216, 185, 0.3);
+        }
+        .hero-btn:hover {
+            background:var(--highlight2);
+            transform:translateY(-3px);
+            box-shadow: 0 6px 18px rgba(150, 216, 185, 0.4);
+        }
+        .hero-img-box {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow:0 12px 40px rgba(0,0,0,0.3);
+        }
+        .hero-img-box img {
+            width:100%;
+            display: block;
+        }
+        .common-img {
+            content:"";
+            background-image: url('https://anasoldi85-lgtm.github.io/1-6/22.jpg');
+            background-size:cover;
+            background-position:center;
+            width: 100%;
+            height: 100%;
+        }
+        /* About Us */
+        #about {
+            background:var(--aux2);
+            padding: 96px 24px;
+        }
+        .about-grid {
+            display:grid;
+            grid-template-columns:40% 60%;
+            gap:60px;
+            margin-top: 24px;
+            align-items:center;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        .about-img {
+            height:420px;
+            border-radius:12px;
+            background-image: url('https://anasoldi85-lgtm.github.io/1-6/23.jpg');
+            background-size:cover;
+            background-position:center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .about-desc {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .about-desc p {
+            line-height:1.8;
+            font-size:17px;
+            color:var(--text-dark);
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .about-feature-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--highlight1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary2);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        /* Service Section */
+        #services {
+            background:var(--gray-light);
+            padding: 96px 24px;
+        }
+        .service-wrap {
+            margin-top: 48px;
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:36px;
+        }
+        .service-card {
+            background:#fff;
+            padding:40px 32px;
+            border-radius:12px;
+            color:var(--text-dark);
+            transition:all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--highlight1);
+        }
+        .service-card:hover {
+            transform:translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .service-icon {
+            width:56px;
+            height:56px;
+            background:var(--highlight1);
+            border-radius:10px;
+            margin-bottom:24px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:var(--primary2);
+            font-weight:bold;
+            font-size:24px;
+        }
+        .service-card h3 {
+            font-size:22px;
+            margin-bottom:16px;
+            color:var(--primary2);
+        }
+        .service-card p {
+            font-size:16px;
+            line-height:1.8;
+            opacity:0.9;
+            margin-bottom: 20px;
+        }
+        .service-detail-link {
+            color: var(--neutral1);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .service-detail-link:hover {
+            color: var(--highlight1);
+        }
+        /* Service Details Sub-section */
+        .service-details {
+            max-width: 1440px;
+            margin: 64px auto 0;
+            padding: 48px 24px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+        .service-detail-header {
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--gray-mid);
+            padding-bottom: 24px;
+        }
+        .service-detail-header h3 {
+            font-size: 28px;
+            color: var(--primary2);
+            margin-bottom: 12px;
+        }
+        .service-detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .service-detail-text {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .service-detail-text ul {
+            padding-left: 20px;
+        }
+        .service-detail-text li {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .service-detail-img {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 320px;
+        }
+        /* Client Cases Section */
+        #cases {
+            background: var(--primary2);
+            color: #fff;
+            padding: 96px 24px;
+        }
+        #cases .section-title {
+            color: #fff;
+        }
+        #cases .section-desc {
+            color: rgba(255,255,255,0.8);
+        }
+        .cases-wrap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .case-card {
+            background: rgba(255,255,255,0.1);
+            padding: 32px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+        .case-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.15);
+        }
+        .case-card h4 {
+            font-size: 20px;
+            color: var(--primary1);
+            margin-bottom: 16px;
+        }
+        .case-card p {
+            color: rgba(255,255,255,0.85);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .case-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--highlight2);
+        }
+        /* Data Stats Section */
+        #stats {
+            background:var(--gray-light);
+            padding: 96px 24px;
+        }
+        #stats .section-title {
+            color:var(--primary2);
+        }
+        .stats-row {
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:32px;
+            margin-top:48px;
+        }
+        .stat-box {
+            background:#fff;
+            padding:40px 24px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        .stat-num {
+            font-size:48px;
+            font-weight:700;
+            color:var(--neutral1);
+            margin-bottom:12px;
+            line-height: 1;
+        }
+        .stat-label {
+            color:var(--text-dark);
+            font-size:16px;
+            font-weight:500;
+        }
+        .stat-highlight {
+            color:var(--highlight1);
+        }
+        /* FAQ Section */
+        #faq {
+            background: var(--aux2);
+            padding: 96px 24px;
+        }
+        .faq-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: #fff;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: var(--primary2);
+            color: #fff;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-answer.active {
+            padding: 24px;
+            max-height: 500px;
+        }
+        .faq-answer p {
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        /* Contact Page */
+        #contact {
+            background:#fff;
+            padding: 96px 24px;
+        }
+        .contact-wrap {
+            display:grid;
+            grid-template-columns:45% 55%;
+            gap:60px;
+            margin-top:48px;
+            max-width: 1440px;
+            margin: 48px auto 0;
+        }
+        .contact-info {
+            background: var(--primary2);
+            color: #fff;
+            padding: 48px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .contact-info h4 {
+            font-size:24px;
+            margin-bottom:32px;
+            color: var(--primary1);
+        }
+        .contact-item {
+            margin-bottom:28px;
+            display:flex;
+            gap:16px;
+            align-items:flex-start;
+        }
+        .contact-icon {
+            width:42px;
+            height:42px;
+            background:var(--highlight1);
+            border-radius:8px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:var(--primary2);
+            flex-shrink:0;
+            font-size: 18px;
+        }
+        .contact-text p {
+            line-height:1.8;
+            font-size:16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .contact-text p strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .contact-map {
+            margin-top:36px;
+            height:240px;
+            border-radius:10px;
+            overflow: hidden;
+        }
+        .contact-form {
+            background: var(--gray-light);
+            padding: 48px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+        .contact-form input, .contact-form textarea {
+            width:100%;
+            padding:16px 20px;
+            margin-bottom:20px;
+            border:1px solid var(--gray-mid);
+            border-radius:8px;
+            font-size:16px;
+            background:#fff;
+            transition: border 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--highlight1);
+            box-shadow: 0 0 0 3px rgba(150, 216, 185, 0.2);
+        }
+        .contact-form textarea {
+            min-height:160px;
+            resize:none;
+        }
+        .submit-btn {
+            padding:16px 40px;
+            background:var(--primary2);
+            color:var(--primary1);
+            border:none;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            font-size: 16px;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background:#2c2345;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(26, 20, 40, 0.2);
+        }
+        .success-alert {
+            display:none;
+            background:var(--highlight1);
+            color:var(--primary2);
+            padding:16px 20px;
+            border-radius:8px;
+            margin-bottom:20px;
+            font-weight:500;
+            text-align: center;
+        }
+        /* Footer */
+        footer {
+            background:var(--primary2);
+            padding:60px 24px 32px;
+            color:#f5f5f5;
+        }
+        .footer-wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 48px;
+        }
+        .footer-logo {
+            font-size: 28px;
+            color: var(--primary1);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-desc {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            max-width: 400px;
+        }
+        .footer-links h5 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--primary1);
+        }
+        .copyright {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+            padding-top: 24px;
+        }
+        /* Responsive */
+        @media(max-width:1200px){
+            .hero-row {
+                grid-template-columns:1fr;
+                gap:40px;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 0 auto 36px;
+            }
+            .about-grid {
+                grid-template-columns:1fr;
+                gap:40px;
+            }
+            .about-img {
+                height: 380px;
+            }
+            .service-wrap, .cases-wrap {
+                grid-template-columns:repeat(2,1fr);
+            }
+            .service-detail-content {
+                grid-template-columns:1fr;
+            }
+        }
+        @media(max-width:992px){
+            .nav-menu {display:none;}
+            .mobile-menu-btn {display:block;}
+            .stats-row {grid-template-columns:repeat(2,1fr);}
+            .contact-wrap {grid-template-columns:1fr;}
+            .footer-wrap {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+            .hero-text h1 {font-size:48px;}
+            .section-title {font-size:36px;}
+        }
+        @media(max-width:576px){
+            .service-wrap, .stats-row, .cases-wrap, .footer-wrap {
+                grid-template-columns:1fr;
+            }
+            section {padding:64px 16px;}
+            .section-title {font-size:32px;}
+            .hero-text h1 {font-size:38px;}
+            .about-features {
+                grid-template-columns:1fr;
+            }
+            .contact-info, .contact-form {
+                padding: 32px 24px;
+            }
+            .footer-wrap {
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-text">GOORPO</div>
+            <nav class="nav-menu">
+                <a class="nav-link" data-target="home">Home</a>
+                <a class="nav-link" data-target="about">About Us</a>
+                <a class="nav-link" data-target="services">Our Services</a>
+                <a class="nav-link" data-target="cases">Client Cases</a>
+                <a class="nav-link" data-target="stats">Company Data</a>
+                <a class="nav-link" data-target="faq">FAQ</a>
+                <a class="nav-link" data-target="contact">Contact Us</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+        <div class="mobile-nav-wrap" id="mobileMenu">
+            <a class="nav-link" data-target="home">Home</a>
+            <a class="nav-link" data-target="about">About Us</a>
+            <a class="nav-link" data-target="services">Our Services</a>
+            <a class="nav-link" data-target="cases">Client Cases</a>
+            <a class="nav-link" data-target="stats">Company Data</a>
+            <a class="nav-link" data-target="faq">FAQ</a>
+            <a class="nav-link" data-target="contact">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="hero-wrap">
+                <div class="hero-row">
+                    <div class="hero-text">
+                        <h1>GOORPO Financial Information Consulting</h1>
+                        <p>We deliver professional, reliable global financial consulting solutions for enterprises and individual investors worldwide, covering market analysis, asset planning, financial risk assessment and customized investment advisory service.</p>
+                        <a href="#contact" class="hero-btn">Get In Touch</a>
+                    </div>
+                    <div class="hero-img-box">
+                        <div class="common-img" style="height:480px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="section-header">
+                <h2 class="section-title">About GOORPO</h2>
+                <p class="section-desc">Your Trusted Partner in Global Financial Advisory & Market Analysis</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-img"></div>
+                <div class="about-desc">
+                    <p>Founded and headquartered in Belfast, Northern Ireland, GOORPO is a professional financial information consulting enterprise focusing on global financial market research and personalized financial consulting solutions. We gather elite financial analysts, industry economists and investment consultants from multiple countries to provide accurate, forward-looking financial information services.</p>
+                    <p>Our core business covers financial market data research, enterprise financial diagnosis, private wealth consulting, investment trend analysis and financial compliance consultation. We always adhere to rigorous data verification standards and customer-centric service philosophy to help clients avoid market risks and realize stable asset appreciation.</p>
+                    <p>After years of steady development, GOORPO has built a complete global financial information database and established long-term cooperative relations with financial institutions across Europe and surrounding regions.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">✅</div>
+                            <div>12+ Years of Industry Expertise</div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">✅</div>
+                            <div>Global Financial Network</div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">✅</div>
+                            <div>Customized Solutions</div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">✅</div>
+                            <div>Regulatory Compliance Focus</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Services -->
+        <section id="services">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Services</h2>
+                <p class="section-desc">Comprehensive Financial Solutions Tailored to Your Business & Investment Goals</p>
+            </div>
+            <div class="service-wrap">
+                <div class="service-card">
+                    <div class="service-icon">01</div>
+                    <h3>Global Financial Market Analysis</h3>
+                    <p>Real-time tracking of international stock, foreign exchange, commodity market fluctuations, regular professional market analysis reports and trend forecast guidance for clients.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">02</div>
+                    <h3>Private Wealth Consulting</h3>
+                    <p>Customized personal asset allocation plan according to customers’ capital scale, risk preference and long-term financial goals to optimize wealth structure reasonably.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">03</div>
+                    <h3>Enterprise Financial Advisory</h3>
+                    <p>Provide enterprise financial risk assessment, financing plan consulting, industry financial data research and internal financial system optimization suggestion for small and medium enterprises.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">04</div>
+                    <h3>Financial Compliance Consulting</h3>
+                    <p>Guide enterprises to complete financial compliance work in line with UK and EU financial regulatory policies, avoid policy and legal risks in business operation.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">05</div>
+                    <h3>Investment Project Screening</h3>
+                    <p>Screen high-quality investment projects globally through big data analysis, conduct due diligence research and output detailed investment feasibility report.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">06</div>
+                    <h3>Regular Financial Training</h3>
+                    <p>Hold offline and online financial knowledge training courses to help customers systematically learn market rules and rational investment logic.</p>
+                    <a href="#" class="service-detail-link">Learn More →</a>
+                </div>
+            </div>
+
+            <!-- Service Details Sub-section -->
+            <div class="service-details">
+                <div class="service-detail-header">
+                    <h3>What Makes Our Financial Consulting Stand Out?</h3>
+                    <p class="section-desc">Our unique approach combines data-driven insights with personalized service</p>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <p>At GOORPO, we believe that effective financial consulting requires more than just data – it requires deep industry knowledge, global perspective, and a thorough understanding of your unique needs. Our service methodology includes:</p>
+                        <ul>
+                            <li><strong>Initial Assessment:</strong> Comprehensive analysis of your current financial situation, goals and risk tolerance</li>
+                            <li><strong>Custom Strategy:</strong> Tailored solutions aligned with your short and long-term objectives</li>
+                            <li><strong>Continuous Monitoring:</strong> Regular review and adjustment of strategies based on market changes</li>
+                            <li><strong>Transparent Reporting:</strong> Clear, jargon-free reports to keep you informed at every step</li>
+                            <li><strong>Compliance Assurance:</strong> Full adherence to local and international financial regulations</li>
+                        </ul>
+                        <p>Our team of certified financial analysts and consultants bring decades of experience across diverse financial sectors, ensuring you receive advice that is both strategic and actionable.</p>
+                    </div>
+                    <div class="service-detail-img common-img"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Cases Section -->
+        <section id="cases">
+            <div class="section-header">
+                <h2 class="section-title">Client Success Cases</h2>
+                <p class="section-desc">Real Results for Businesses & Investors Across Europe</p>
+            </div>
+            <div class="cases-wrap">
+                <div class="case-card">
+                    <h4>European SME Financial Restructuring</h4>
+                    <p>Assisted a manufacturing SME in Germany to restructure its financial operations, reducing operational costs by 18% and improving cash flow by 25% within 12 months through optimized tax planning and expense management.</p>
+                    <div class="case-meta">
+                        <span>Manufacturing Sector</span>
+                        <span>2024</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <h4>High-Net-Worth Asset Allocation</h4>
+                    <p>Developed a diversified investment portfolio for a private client in the UK, achieving a consistent 9.2% annual return over 3 years while maintaining moderate risk exposure through strategic asset allocation.</p>
+                    <div class="case-meta">
+                        <span>Private Wealth</span>
+                        <span>2023</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <h4>Cross-Border Compliance Advisory</h4>
+                    <p>Guided a fintech startup in Ireland through EU financial regulatory compliance, enabling successful market expansion into 5 European countries while avoiding potential fines of up to €500,000.</p>
+                    <div class="case-meta">
+                        <span>Fintech Sector</span>
+                        <span>2022</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Stats Data Module -->
+        <section id="stats">
+            <div class="section-header">
+                <h2 class="section-title">Company Operational Data</h2>
+                <p class="section-desc">Our Track Record of Excellence in Financial Consulting</p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-num">12+</div>
+                    <div class="stat-label">Years Industry Experience</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num stat-highlight">2600+</div>
+                    <div class="stat-label">Cooperative Global Clients</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">98%</div>
+                    <div class="stat-label">Customer Satisfaction Rate</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num stat-highlight">52+</div>
+                    <div class="stat-label">Senior Financial Analysts</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Answers to Common Queries About Our Financial Services</p>
+            </div>
+            <div class="faq-wrap">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What types of clients do you work with?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We work with a diverse range of clients including small and medium-sized enterprises (SMEs), large corporations, high-net-worth individuals, family offices, and institutional investors across various industries including manufacturing, fintech, retail, healthcare, and more. Our services are tailored to meet the unique needs of each client segment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much do your consulting services cost?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our pricing structure is customized based on the scope, complexity, and duration of the services required. We offer both project-based fees and retainer models for ongoing consulting. After an initial free consultation, we provide a detailed proposal with transparent pricing tailored to your specific needs. We believe in fair pricing that aligns with the value we deliver to our clients.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your approach to financial risk management?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our risk management approach combines quantitative analysis with qualitative assessment. We identify potential financial risks (market, credit, operational, regulatory) through comprehensive audits, then develop mitigation strategies aligned with your risk tolerance and business objectives. We continuously monitor risk factors and adjust strategies as market conditions change, ensuring your financial plan remains resilient in different economic environments.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does a typical consulting engagement last?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The duration varies based on the specific service: short-term projects (e.g., financial audits, compliance reviews) typically last 4-8 weeks, while comprehensive financial planning or restructuring engagements may span 3-12 months. For ongoing advisory services, many clients choose retainer arrangements that provide continuous support and regular reviews throughout the year.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Page -->
+        <section id="contact">
+            <div class="section-header">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-desc">Get in Touch for a Free Initial Consultation</p>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h4>Company Contact Information</h4>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <p><strong>Company Address</strong></p>
+                            <p>Nordirland Belfast 19 Church Ln</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <p><strong>Phone Number</strong></p>
+                            <p>+44 7681455252</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <p><strong>Business Email</strong></p>
+                            <p>info@goorpo-finance.co.uk</p>
+                        </div>
+                    </div>
+                    <div class="contact-map common-img"></div>
+                </div>
+                <div class="contact-form">
+                    <div class="success-alert" id="successMsg">Your message has been submitted successfully! Our team will contact you within 2 working days.</div>
+                    <input type="text" id="name" placeholder="Your Full Name" required>
+                    <input type="email" id="email" placeholder="Your Email Address" required>
+                    <input type="tel" id="phone" placeholder="Your Contact Phone">
+                    <textarea id="message" placeholder="Tell us about your financial consulting needs..." required></textarea>
+                    <button class="submit-btn" id="submitForm">Submit Your Information</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wrap">
+            <div class="footer-brand">
+                <div class="footer-logo">GOORPO</div>
+                <p class="footer-desc">Providing expert financial information consulting services to clients worldwide, with a focus on integrity, professionalism, and results-driven solutions.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 GOORPO Financial Information Consulting | All Rights Reserved | Belfast, Northern Ireland</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click',()=>{
+            if(mobileMenu.style.display==='flex') {
+                mobileMenu.style.display='none';
+                mobileBtn.textContent = '☰';
+            } else {
+                mobileMenu.style.display='flex';
+                mobileBtn.textContent = '✕';
+            }
+        })
+
+        // Navigation smooth scroll
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(item=>{
+            item.addEventListener('click',()=>{
+                const targetId = item.getAttribute('data-target');
+                const targetDom = document.getElementById(targetId);
+                window.scrollTo({
+                    top: targetDom.offsetTop -76,
+                    behavior:'smooth'
+                })
+                mobileMenu.style.display='none';
+                mobileBtn.textContent = '☰';
+            })
+        })
+
+        // Contact form submit always success
+        const submitBtn = document.getElementById('submitForm');
+        const successAlert = document.getElementById('successMsg');
+        submitBtn.addEventListener('click',()=>{
+            successAlert.style.display='block';
+            // Clear input after submit
+            document.getElementById('name').value='';
+            document.getElementById('email').value='';
+            document.getElementById('phone').value='';
+            document.getElementById('message').value='';
+            setTimeout(()=>{successAlert.style.display='none'},4000);
+        })
+
+        // FAQ Toggle Functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const toggleIcon = question.querySelector('.faq-toggle');
+                
+                // Toggle current FAQ
+                answer.classList.toggle('active');
+                toggleIcon.textContent = answer.classList.contains('active') ? '−' : '+';
+                
+                // Close other FAQs
+                faqQuestions.forEach(otherQuestion => {
+                    if (otherQuestion !== question) {
+                        const otherAnswer = otherQuestion.nextElementSibling;
+                        const otherToggle = otherQuestion.querySelector('.faq-toggle');
+                        otherAnswer.classList.remove('active');
+                        otherToggle.textContent = '+';
+                    }
+                });
+            });
+        })
+
+        // Add scroll animation for sections
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply animation to all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
